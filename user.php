@@ -11,7 +11,7 @@
                 Year: <input type="number" name="year" ><br>
                 Balance: <input type="number" name="balance"><br>
                 Role: <input type="radio"name="role" value="student"> Student<br>
-                <input type="radio"name="role" value="teacher"> Teacher<br>
+                <input type="radio"name="role" value="staff"> Kitchen Staff<br>
                 Password: <input type="password" name="password"><br>
                 <input type="submit" value="Submit">
             </form>
