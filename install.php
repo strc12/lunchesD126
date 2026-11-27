@@ -22,6 +22,8 @@ Year INT(2) NOT NULL,
 Balance DECIMAL(5,2) NOT NULL,
 Password VARCHAR(200) NOT NULL,
 Role TINYINT(1) NOT NULL,
-Username VARCHAR(30) NOT NULL)
+Username VARCHAR(30) NOT NULL);
 ");
+$stmt->execute();
+echo("Table Tblusers created successfully<br>");
 ?>
