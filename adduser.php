@@ -1,6 +1,12 @@
 <?php
 print_r($_POST);
 include_once("connection.php");
+$username =$_POST["surname"].".".$_POST["forename"][0];
+if ($_POST["role"]=="student"){
+    $role=0;
+}else{
+    $role=1;
+}
 $stmt=$conn->prepare("INSERT INTO Tblusers
 (UserID, Forename, Surname, House, Year, Balance, Password, Role, Username)
 VALUES
@@ -11,8 +17,7 @@ $stmt->bindParam(':House', $_POST['house']);
 $stmt->bindParam(':Year', $_POST['year']);
 $stmt->bindParam(':Balance', $_POST['balance']);
 $stmt->bindParam(':Password', $_POST['password']);
-#make the role be 0 for student and 1 for staff
-#make the username of some sort of combination of the forename and surname
-#execute the statement
-
+$stmt->bindParam(':Username', $username);
+$stmt->bindParam(':Role', $role);
+$stmt->execute();
 ?>
